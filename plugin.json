@@ -1,0 +1,18 @@
+{
+  "name": "Dronez",
+  "manufacturer": "GreasyCratez",
+  "author": "GreasyCratez",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Drnz",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "license": "MIT",
+  "file32": "VST/dronez-arm32.so",
+  "file64": "VST/dronez-arm64.so",
+  "url": "https://greasy.wtf",
+  "description": "A drone machine you can play like a weather system. Four stations of two reeds, tuned in pure ratios, ten kinds of source from bowed wheel to singing bowl, FM round a ring, and Weather that keeps it moving for as long as you leave it. Press a key, let go, and it lives by itself. Filters, throat, two bending delays, hall and an endless haze. 64 programs."
+}

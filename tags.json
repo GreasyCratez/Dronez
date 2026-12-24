@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "dronez",
+  "kind": "instrument",
+  "style": "polysynth",
+  "family": "Synth",
+  "tags": [
+    "drone",
+    "ambient",
+    "generative",
+    "fm",
+    "texture",
+    "experimental",
+    "physical-modeling",
+    "polyphonic"
+  ],
+  "clap": [
+    "instrument",
+    "synthesizer",
+    "stereo"
+  ],
+  "vst3": "Instrument|Synth"
+}
