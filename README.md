@@ -1,4 +1,4 @@
-# GreasyCratez Dronez 0.1.0
+# GreasyCratez Dronez 0.1.1
 
 ![Dronez](docs/screenshots/dronez.png)
 
@@ -64,6 +64,7 @@ then `blender -b -P tools/render_plates.py -- --all`.
 
 ## Changes
 
+- **0.1.1** (2026-12-28): switching presets quickly is much lighter on the MPC. A pick no longer clears the long sound memories in one go, and only the knobs that changed are sent to the screen, once you stop on a preset. The sound, the parameters and the presets are the same.
 - **0.1.0** (2026-12-23): first public release.
 
 ## Contact

@@ -115,7 +115,7 @@ class Dronez : public mpc::Plugin {
         i.vendor = "GreasyCratez";
         i.isInstrument = true;
         i.uniqueId = MPC_FOURCC('D', 'r', 'n', 'z');       // == "uid" in plugin.json
-        i.version = 1000;                                  // 0.1.0 = X*10000 + Y*1000 + Z*10
+        i.version = 1010;                                  // 0.1.1 = X*10000 + Y*1000 + Z*10
         i.numInputs = 0;
         i.numOutputs = 2;
         i.tailSamples = 1764000;
@@ -420,6 +420,7 @@ class Dronez : public mpc::Plugin {
         const bool writing = (loads.load(std::memory_order_acquire) & 1u) != 0;
         if (!writing) for (int j = 0; j < kLive0; j++) { const float x = get(j); p[j] = std::isfinite(x) ? x : param(j).def; }
         Engine& g = *eng;
+        g.fx.tend(ctx.numFrames);
         const bool h = hardLoad.exchange(false, std::memory_order_acq_rel) || sr != rate;
         const bool s = softLoad.exchange(false, std::memory_order_acq_rel);
         const int season = std::max(1, whole(p[kseason]));

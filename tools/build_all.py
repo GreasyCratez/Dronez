@@ -61,7 +61,7 @@ def main():
     run(py, str(sdk / "tools/build.py"), str(root), log="sdk.log")
     run(str(sim), dll, "test", "--wav", "build/test.wav", log="host.log")
     if report.exists():
-        run(str(report), dll, "--linked", log="preset.log")          # parameter 2 (Ratio Set) fills in the ratios
+        run(str(report), dll, "--changed", "--linked", log="preset.log")          # parameter 2 (Ratio Set) fills in the ratios
     else:
         print("Preset reporting checker unavailable. Run before release.")
 

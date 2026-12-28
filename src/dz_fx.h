@@ -7,6 +7,7 @@
 // Copyright (c) 2026 GreasyCratez
 #pragma once
 #include <vector>
+#include "gc_memory.h"
 #include "dz_dsp.h"
 
 namespace dz {
@@ -24,7 +25,7 @@ struct FxSet {
 
 class Fx {
     static constexpr int kDelay = 1 << 18, kLine = 1 << 14, kPre = 1 << 15, kDiff = 1 << 11, kHaze = 1 << 17, N = 8;
-    std::vector<float> da_, db_, pre_, line_[N], diff_[4], hz_[4];
+    gc::Twin<float> da_, db_, pre_, line_[N], diff_[4], hz_[4];      // two copies: a preset pick swaps them, it wipes nothing
     Svf f1l_, f1r_, f2l_, f2r_, vl_[3], vr_[3];
     Dc dcl_, dcr_, dal_, dbl_;
     Lp lpa_, lpb_, topl_, topr_, tl_, tr_, hcl_, hcr_, lp_[N], hlp_[4], flw_;
@@ -38,7 +39,7 @@ class Fx {
     float dA_ = 0.5f, topA_ = 1, hcK_ = 0.99f, dampA_ = 0.6f, hzA_ = 0.6f, preN_ = 1000, t60_ = -1, fbT_ = 0, hgT_ = 0.99f, hinT_ = 1;
     FxSet s_;
 
-    static float read(const std::vector<float>& b, int w, float d) {
+    static float read(const gc::Twin<float>& b, int w, float d) {
         const int m = int(b.size()) - 1, i = int(d); const float f = d - float(i);
         const float a = b[size_t((w - i) & m)], c = b[size_t((w - i - 1) & m)];
         return a + f * (c - a);
@@ -58,11 +59,18 @@ class Fx {
         for (int k = 0; k < 4; k++) { hzLen_[k] = std::min(kHaze - 1, int(hm[k] * 0.001f * fs)) | 1; dlen_[k] = std::min(kDiff - 1, int(dm[k] * 0.001f * fs)); }
         clear();
     }
+    // once a block, before run()
+    void tend(int n) {
+        for (auto* b : { &da_, &db_, &pre_ }) b->tend(n);
+        for (auto& b : line_) b.tend(n);
+        for (auto& b : diff_) b.tend(n);
+        for (auto& b : hz_) b.tend(n);
+    }
     void clear() {
-        for (auto* b : { &da_, &db_, &pre_ }) std::fill(b->begin(), b->end(), 0.0f);
-        for (auto& b : line_) std::fill(b.begin(), b.end(), 0.0f);
-        for (auto& b : diff_) std::fill(b.begin(), b.end(), 0.0f);
-        for (auto& b : hz_) std::fill(b.begin(), b.end(), 0.0f);
+        for (auto* b : { &da_, &db_, &pre_ }) b->clear();
+        for (auto& b : line_) b.clear();
+        for (auto& b : diff_) b.clear();
+        for (auto& b : hz_) b.clear();
         for (Svf* f : { &f1l_, &f1r_, &f2l_, &f2r_, &vl_[0], &vl_[1], &vl_[2], &vr_[0], &vr_[1], &vr_[2] }) f->clear();
         for (Dc* d : { &dcl_, &dcr_, &dal_, &dbl_ }) d->clear();
         for (Lp* l : { &lpa_, &lpb_, &topl_, &topr_, &tl_, &tr_, &hcl_, &hcr_, &flw_ }) l->clear();

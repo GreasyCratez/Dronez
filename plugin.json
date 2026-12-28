@@ -2,7 +2,7 @@
   "name": "Dronez",
   "manufacturer": "GreasyCratez",
   "author": "GreasyCratez",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "sdk-version": "1.2",
   "format": "vst2",
   "kind": "instrument",
