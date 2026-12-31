@@ -33,6 +33,7 @@
 //
 // Realtime: no allocation, locks, files or logging in process(). Everything is built in the constructor.
 #include "dz_params.h"
+#include "gc_levels.h"
 #include "dz_sources.h"
 #include "dz_weather.h"
 #include "dz_fx.h"
@@ -115,7 +116,7 @@ class Dronez : public mpc::Plugin {
         i.vendor = "GreasyCratez";
         i.isInstrument = true;
         i.uniqueId = MPC_FOURCC('D', 'r', 'n', 'z');       // == "uid" in plugin.json
-        i.version = 1010;                                  // 0.1.1 = X*10000 + Y*1000 + Z*10
+        i.version = 1020;                                  // 0.1.2 = X*10000 + Y*1000 + Z*10
         i.numInputs = 0;
         i.numOutputs = 2;
         i.tailSamples = 1764000;
@@ -378,7 +379,7 @@ class Dronez : public mpc::Plugin {
         for (const auto& program : factoryBank) {
             std::vector<float> v = seed;
             for (int j = 0; j < program.count; j++) v[size_t(program.values[j].id)] = program.values[j].value;
-            addProgram(program.name, v);
+            addProgram(program.name, gclev::level(program.name, v));
         }
         sine();
         eng->clear(sr, 7);

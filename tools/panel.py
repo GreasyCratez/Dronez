@@ -6,7 +6,7 @@ column each parameter is on, and src/dz_params.h for the engine. tools/make_skin
 import json
 import pathlib
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 UID = "Drnz"
 DESCRIPTION = (
     "A drone machine you can play like a weather system. Four stations of two reeds, tuned in pure ratios, ten kinds of "
